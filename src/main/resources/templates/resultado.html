@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Result Weather - OMDB</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+            background-color: #f5f5f5;
+        }
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            display: flex;
+            gap: 30px;
+        }
+
+        .info h1 { margin-top: 0; color: #333; font-size: 24px; }
+        .info p { margin: 6px 0; color: #555; line-height: 1.5; }
+        .info strong { color: #333; }
+        .badge {
+            display: inline-block;
+            background: #e8a000;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 13px;
+            margin-right: 6px;
+        }
+        .temp-grande {
+            font-size: 22px;
+            font-weight: bold;
+            color: #e8a000;
+        }
+
+        .voltar {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #e8a000;
+            text-decoration: none;
+            font-size: 15px;
+        }
+        .voltar:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+<a href="/" class="voltar">&larr; New search</a>
+
+<div class="erro" th:if="${weather == null}">
+    <strong>Error for searching the weather.</strong>
+</div>
+
+<div class="card" th:if="${weather != null}">
+    <div class="info">
+        <h1>Weather forecast</h1>
+        <p>
+        <p><strong>Latitude:</strong> <span th:text="${weather.latitude}"></span> |
+            <strong>Longitude:</strong> <span th:text="${weather.longitude}"></span></p>
+
+        <hr>
+        </p>
+
+        <div class="temp-grande">
+            <span th:text="${weather.current.temperature}"></span>°C
+        </div>
+
+        <div th:switch="${weather.current.weathercode}">
+            <p class="badge" th:case="0">Clear sky </p>
+            <p class="badge" th:case="1">Mostly clean </p>
+            <p class="badge" th:case="2">Partly cloudy </p>
+            <p class="badge" th:case="3">Cloudly </p>
+            <p class="badge" th:case="45">Fog </p>
+            <p class="badge" th:case="61">Light rain </p>
+            <p class="badge" th:case="80">Rain showers </p>
+            <p class="badge" th:case="*">Others [[${weather.current.weathercode}]]</p>
+        </div>
+
+        <p><strong>Wind speed:</strong> <span th:text="${weather.current.windspeed}"></span> km/h</p>
+        <p><strong>Time zone:</strong> <span th:text="${weather.timezone}"></span></p>
+        </p>
+    </div>
+</div>
+</body>
+</html>
